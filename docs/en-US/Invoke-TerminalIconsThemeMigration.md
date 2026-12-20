@@ -19,7 +19,8 @@ Invoke-TerminalIconsThemeMigration [-Path] <String[]> [<CommonParameters>]
 
 ### LiteralPath
 ```
-Invoke-TerminalIconsThemeMigration [-LiteralPath] <String[]> [<CommonParameters>]
+Invoke-TerminalIconsThemeMigration [-LiteralPath] <String[]>
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION

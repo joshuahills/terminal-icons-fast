@@ -11,10 +11,20 @@ param(
     [parameter(ParameterSetName = 'Help')]
     [switch]$Help,
 
-    [pscredential]$PSGalleryApiKey
+    [pscredential]$PSGalleryApiKey,
+
+    # Set the module version in the manifest before building
+    [ValidatePattern('^(\d+\.\d+\.\d+)?$')]
+    [string]$Version
 )
 
 $ErrorActionPreference = 'Stop'
+
+if ($Version) {
+    $manifestPath = [IO.Path]::Combine($PSScriptRoot, 'Terminal-Icons-Fast', 'Terminal-Icons-Fast.psd1')
+    $manifest     = [IO.File]::ReadAllText($manifestPath) -replace "(?m)^(\s*ModuleVersion\s*=\s*)'[^']*'", "`${1}'$Version'"
+    [IO.File]::WriteAllText($manifestPath, $manifest)
+}
 
 # Bootstrap dependencies
 if ($Bootstrap.IsPresent) {

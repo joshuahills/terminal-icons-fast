@@ -15,23 +15,26 @@ swapping one glyph for another.
 
 ### FileExtension (Default)
 ```
-Set-TerminalIconsIcon -FileExtension <String> -Glyph <String> [-Force] [-WhatIf] [-Confirm]
- [<CommonParameters>]
+Set-TerminalIconsIcon -FileExtension <String> -Glyph <String> [-Force]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ### Directory
 ```
-Set-TerminalIconsIcon -Directory <String> -Glyph <String> [-Force] [-WhatIf] [-Confirm] [<CommonParameters>]
+Set-TerminalIconsIcon -Directory <String> -Glyph <String> [-Force]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ### FileName
 ```
-Set-TerminalIconsIcon -FileName <String> -Glyph <String> [-Force] [-WhatIf] [-Confirm] [<CommonParameters>]
+Set-TerminalIconsIcon -FileName <String> -Glyph <String> [-Force]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ### SwapGlyph
 ```
-Set-TerminalIconsIcon -NewGlyph <String> -Glyph <String> [-Force] [-WhatIf] [-Confirm] [<CommonParameters>]
+Set-TerminalIconsIcon -NewGlyph <String> -Glyph <String> [-Force]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## DESCRIPTION

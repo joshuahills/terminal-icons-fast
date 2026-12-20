@@ -13,8 +13,8 @@ Removes a color or icon theme
 ## SYNTAX
 
 ```
-Remove-TerminalIconsTheme [[-IconTheme] <String>] [[-ColorTheme] <String>] [-Force] [-WhatIf] [-Confirm]
- [<CommonParameters>]
+Remove-TerminalIconsTheme [[-IconTheme] <String>] [[-ColorTheme] <String>] [-Force]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## DESCRIPTION

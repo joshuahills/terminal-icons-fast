@@ -14,12 +14,14 @@ Add a Terminal-Icons color theme for the current user.
 
 ### Path (Default)
 ```
-Add-TerminalIconsColorTheme [-Path] <String[]> [-Force] [-WhatIf] [-Confirm] [<CommonParameters>]
+Add-TerminalIconsColorTheme [-Path] <String[]> [-Force] [-WhatIf]
+ [-Confirm] [<CommonParameters>]
 ```
 
 ### LiteralPath
 ```
-Add-TerminalIconsColorTheme [-LiteralPath] <String[]> [-Force] [-WhatIf] [-Confirm] [<CommonParameters>]
+Add-TerminalIconsColorTheme [-LiteralPath] <String[]> [-Force] [-WhatIf]
+ [-Confirm] [<CommonParameters>]
 ```
 
 ## DESCRIPTION

@@ -14,14 +14,14 @@ schema: 2.0.0
 
 ### theme (Default)
 ```
-Set-TerminalIconsTheme [-IconTheme <String>] [-ColorTheme <String>] [-Force] [-WhatIf] [-Confirm]
- [<CommonParameters>]
+Set-TerminalIconsTheme [-IconTheme <String>] [-ColorTheme <String>] [-Force]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ### notheme
 ```
-Set-TerminalIconsTheme [-DisableColorTheme] [-DisableIconTheme] [-Force] [-WhatIf] [-Confirm]
- [<CommonParameters>]
+Set-TerminalIconsTheme [-DisableColorTheme] [-DisableIconTheme] [-Force]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## DESCRIPTION

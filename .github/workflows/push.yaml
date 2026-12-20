@@ -1,14 +1,50 @@
 name: CI
-on: [push, pull_request]
+
+# Tests run for every push and pull request. Pushing a version tag, such as 1.2.3, also publishes
+# that version to the PowerShell Gallery once the tests have passed on every platform.
+# CHANGELOG.md needs to have an entry for the version, or the tests fail.
+on:
+  push:
+    branches: ['**']
+    tags: ['[0-9]+.[0-9]+.[0-9]+']
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  # Empty unless this was started by a tag
+  MODULE_VERSION: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
+
 jobs:
   test:
-    name: test
+    name: Test
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest, macOS-latest]
     steps:
-    - uses: actions/checkout@v3
-    - name: Test
-      run: pwsh -f ./build.ps1 -Task Test -Bootstrap
+      - uses: actions/checkout@v7
+      - name: Test
+        shell: pwsh
+        run: ./build.ps1 -Task Test -Bootstrap -Version $env:MODULE_VERSION
+
+  publish:
+    name: Publish to PowerShell Gallery
+    needs: test
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Publish
+        shell: pwsh
+        env:
+          PS_GALLERY_API_KEY: ${{ secrets.PS_GALLERY_API_KEY }}
+        run: |
+          if (-not $env:PS_GALLERY_API_KEY) {
+            throw 'The PS_GALLERY_API_KEY repository secret is not set.'
+          }
+          $apiKey = ConvertTo-SecureString $env:PS_GALLERY_API_KEY -AsPlainText -Force
+          $cred   = [pscredential]::new('apikey', $apiKey)
+          ./build.ps1 -Task Publish -PSGalleryApiKey $cred -Bootstrap -Version $env:MODULE_VERSION

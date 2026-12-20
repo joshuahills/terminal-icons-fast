@@ -8,6 +8,9 @@ using namespace System.Management.Automation
 using namespace System.Collections.ObjectModel
 '@
 
+    # Help settings. The default is the language of the computer running the build
+    $PSBPreference.Help.DefaultLocale    = 'en-US'
+
     # Test settings
     $PSBPreference.Test.ImportModule                =   $true
     $PSBPreference.Test.OutputFile                  = [IO.Path]::Combine($PSBPreference.Build.OutDir, 'testResults.xml')
@@ -21,8 +24,33 @@ using namespace System.Collections.ObjectModel
 
 task default -depends Test
 
-task Pester -FromModule PowerShellBuild -Version '0.6.1' -preaction {Remove-Module Terminal-Icons-Fast -ErrorAction SilentlyContinue}
+# Only the first task to use -FromModule can have a preaction or postaction. psake ignores them on any others
+task Pester -FromModule PowerShellBuild -Version '0.6.1' -preaction {Remove-Module Terminal-Icons-Fast -ErrorAction SilentlyContinue} -postaction {
+    # PowerShellBuild 0.6.1 never notices failed tests, so check the results here
+    [xml]$testResults = Get-Content $PSBPreference.Test.OutputFile -Raw
+    $failed = [int]$testResults.'test-results'.failures + [int]$testResults.'test-results'.errors
+    if ([int]$testResults.'test-results'.total -eq 0) {
+        throw 'No Pester tests were run'
+    }
+    if ($failed -gt 0) {
+        throw "$failed Pester test(s) failed"
+    }
+}
 
+# platyPS doesn't know that ProgressAction (added in PowerShell 7.4) is a common parameter, so remove it from the help
+TaskTearDown {
+    param($task)
+
+    if ($task.Name -eq 'GenerateMarkdown') {
+        foreach ($file in Get-ChildItem $PSBPreference.Docs.RootDir -Filter *.md -Recurse) {
+            $text    = [IO.File]::ReadAllText($file.FullName)
+            $cleaned = $text -replace '(?s)### -ProgressAction\r?\n.*?(?=### )' -replace ' ?\[-ProgressAction <ActionPreference>\]'
+            if ($cleaned -cne $text) {
+                [IO.File]::WriteAllText($file.FullName, $cleaned)
+            }
+        }
+    }
+}
 task UpdateGlyphs {
     Import-Module PowerHtml
 

@@ -66,21 +66,13 @@ Describe 'Module manifest' {
             $script:changelogVersion -as [Version] | Should -Be ( $script:manifest.Version -as [Version] )
         }
 
-        if (Get-Command git.exe -ErrorAction SilentlyContinue) {
-            $script:tagVersion = $null
-            It 'is tagged with a valid version' -skip {
-                $thisCommit = git.exe log --decorate --oneline HEAD~1..HEAD
-
-                if ($thisCommit -match 'tag:\s*(\d+(?:\.\d+)*)') {
-                    $script:tagVersion = $matches[1]
-                }
-
-                $script:tagVersion               | Should -Not -BeNullOrEmpty
-                $script:tagVersion -as [Version] | Should -Not -BeNullOrEmpty
-            }
-
-            It 'all versions are the same' {
-                $script:changelogVersion -as [Version] | Should -Be ( $script:manifest.Version -as [Version] )
+        It 'is tagged with a valid version' {
+            # Most commits aren't releases and have no tag, but the tag of a release has to match the module version
+            $tags = @(git -C $env:BHProjectPath tag --points-at HEAD)
+            $LASTEXITCODE | Should -Be 0
+            foreach ($tag in $tags) {
+                $tag -as [Version] | Should -Not -BeNullOrEmpty
+                $tag | Should -Be $script:manifest.Version.ToString()
             }
         }
     }

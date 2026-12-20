@@ -9,8 +9,9 @@ Describe 'Help' {
     }
 
     BeforeAll {
-        $commonParameters = 'Debug', 'ErrorAction', 'ErrorVariable', 'InformationAction', 'InformationVariable', 'OutBuffer',
-                            'OutVariable', 'PipelineVariable', 'Verbose', 'WarningAction', 'WarningVariable', 'Confirm', 'Whatif'
+        # Ask PowerShell for these, as newer versions add more of them
+        $commonParameters = @([Management.Automation.PSCmdlet]::CommonParameters) +
+                            @([Management.Automation.PSCmdlet]::OptionalCommonParameters)
     }
 
     # No auto-generated help
