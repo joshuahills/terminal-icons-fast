@@ -36,7 +36,18 @@ Install-Module -Name Terminal-Icons-Fast -Repository PSGallery
 
 ### Switching from Terminal-Icons
 
-Replace `Import-Module -Name Terminal-Icons` with `Import-Module -Name Terminal-Icons-Fast` in your profile.
+Both modules have the same commands, so `Install-Module` won't install this one while the original is installed.
+Uninstall the original first:
+
+```powershell
+Remove-Module Terminal-Icons -ErrorAction SilentlyContinue
+Uninstall-Module Terminal-Icons -AllVersions
+Install-Module -Name Terminal-Icons-Fast -Repository PSGallery
+```
+
+To keep both installed, add `-AllowClobber` to the `Install-Module` command instead.
+
+Then replace `Import-Module -Name Terminal-Icons` with `Import-Module -Name Terminal-Icons-Fast` in your profile.
 The commands have the same names, and your existing preferences and custom themes are used.
 Both modules export the same commands, so only import one of them.
 

@@ -1,6 +1,6 @@
 @{
     RootModule        = 'Terminal-Icons-Fast.psm1'
-    ModuleVersion     = '1.0.0'
+    ModuleVersion     = '1.1.0'
     GUID              = '669b146f-a22c-4d67-af0c-256bcc165248'
     Author            = 'Josh Hills'
     CompanyName       = 'Josh Hills'

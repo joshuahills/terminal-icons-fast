@@ -244,7 +244,9 @@
             '.toml'                 = 'nf-fa-gear'
             '.prefs'                = 'nf-fa-gear'
             '.sln.dotsettings'      = 'nf-fa-gear'
+            '.slnx.dotsettings'     = 'nf-fa-gear'
             '.sln.dotsettings.user' = 'nf-fa-gear'
+            '.slnx.dotsettings.user' = 'nf-fa-gear'
             '.cfg'                  = 'nf-fa-gear'
 
             # Source Files
@@ -260,6 +262,7 @@
             '.ruleset'              = 'nf-dev-visualstudio'
             '.sln'                  = 'nf-dev-visualstudio'
             '.slnf'                 = 'nf-dev-visualstudio'
+            '.slnx'                 = 'nf-dev-visualstudio'
             '.suo'                  = 'nf-dev-visualstudio'
             '.vb'                   = 'nf-dev-visualstudio'
             '.vbs'                  = 'nf-dev-visualstudio'

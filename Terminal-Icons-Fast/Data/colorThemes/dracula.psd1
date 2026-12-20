@@ -240,7 +240,9 @@
             '.toml'                 = '6272a4'
             '.prefs'                = '6272a4'
             '.sln.dotsettings'      = '6272a4'
+            '.slnx.dotsettings'     = '6272a4'
             '.sln.dotsettings.user' = '6272a4'
+            '.slnx.dotsettings.user' = '6272a4'
             '.cfg'                  = '6272a4'
 
             # Source Files
@@ -256,6 +258,7 @@
             '.ruleset'              = 'ff79c6'
             '.sln'                  = 'ff79c6'
             '.slnf'                 = 'ff79c6'
+            '.slnx'                 = 'ff79c6'
             '.suo'                  = 'ff79c6'
             '.vb'                   = 'ff79c6'
             '.vbs'                  = 'ff79c6'

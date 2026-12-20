@@ -239,7 +239,9 @@
       '.toml'                 = '6495ED'
       '.prefs'                = '6495ED'
       '.sln.dotsettings'      = '6495ED'
+      '.slnx.dotsettings'     = '6495ED'
       '.sln.dotsettings.user' = '6495ED'
+      '.slnx.dotsettings.user' = '6495ED'
       '.cfg'                  = '6495ED'
 
       # Source Files
@@ -255,6 +257,7 @@
       '.ruleset'              = 'EE82EE'
       '.sln'                  = 'EE82EE'
       '.slnf'                 = 'EE82EE'
+      '.slnx'                 = 'EE82EE'
       '.suo'                  = 'EE82EE'
       '.vb'                   = 'EE82EE'
       '.vbs'                  = 'EE82EE'
