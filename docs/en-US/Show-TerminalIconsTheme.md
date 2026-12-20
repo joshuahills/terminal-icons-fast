@@ -1,6 +1,6 @@
 ---
-external help file: Terminal-Icons-help.xml
-Module Name: Terminal-Icons
+external help file: Terminal-Icons-Fast-help.xml
+Module Name: Terminal-Icons-Fast
 online version:
 schema: 2.0.0
 ---

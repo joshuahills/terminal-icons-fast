@@ -45,30 +45,10 @@ function Add-Theme {
                 $confirmMsg = "Are you sure you want to add file [$resolvedPath]?"
                 $operation  = "Add $($Type.ToLower())"
                 if ($PSCmdlet.ShouldProcess($statusMsg, $confirmMsg, $operation) -or $Force.IsPresent) {
+                    Import-Theme -Type $Type -Name $item.BaseName
                     if (-not $script:userThemeData.Themes.$Type.ContainsKey($item.BaseName) -or $Force.IsPresent) {
 
                         $theme = Import-PowerShellDataFile $item.FullName
-
-                        # Convert color theme into escape sequences for lookup later
-                        if ($Type -eq 'Color') {
-                            # Add empty color theme
-                            if (-not $script:colorSequences.ContainsKey($theme.Name)) {
-                                $script:colorSequences[$theme.Name] = New-EmptyColorTheme
-                            }
-
-                            # Directories
-                            $theme.Types.Directories.WellKnown.GetEnumerator().ForEach({
-                                $script:colorSequences[$theme.Name].Types.Directories[$_.Name] = ConvertFrom-RGBColor -RGB $_.Value
-                            })
-                            # Wellknown files
-                            $theme.Types.Files.WellKnown.GetEnumerator().ForEach({
-                                $script:colorSequences[$theme.Name].Types.Files.WellKnown[$_.Name] = ConvertFrom-RGBColor -RGB $_.Value
-                            })
-                            # File extensions
-                            $theme.Types.Files.GetEnumerator().Where({$_.Name -ne 'WellKnown'}).ForEach({
-                                $script:colorSequences[$theme.Name].Types.Files[$_.Name] = ConvertFrom-RGBColor -RGB $_.Value
-                            })
-                        }
 
                         $script:userThemeData.Themes.$Type[$theme.Name] = $theme
                         Save-Theme -Theme $theme -Type $Type

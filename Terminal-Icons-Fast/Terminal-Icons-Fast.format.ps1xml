@@ -79,7 +79,7 @@ https://github.com/DHowett/DirColors -->
                             </TableColumnItem>
                             <TableColumnItem>
                                 <ScriptBlock>
-                                    [String]::Format('{0,10}  {1,8}', $_.LastWriteTime.ToString('d'), $_.LastWriteTime.ToString('t'))
+                                    '{0,10:d}  {0,8:t}' -f $_.LastWriteTime
                                 </ScriptBlock>
                             </TableColumnItem>
                             <TableColumnItem>
@@ -87,7 +87,7 @@ https://github.com/DHowett/DirColors -->
                             </TableColumnItem>
                             <TableColumnItem>
                                 <ScriptBlock>
-                                    Terminal-Icons\Format-TerminalIcons $_
+                                    Terminal-Icons-Fast\Format-TerminalIcons $_
                                 </ScriptBlock>
                             </TableColumnItem>
                         </TableColumnItems>
@@ -114,7 +114,7 @@ https://github.com/DHowett/DirColors -->
                             <ListItem>
                                 <Label>Name</Label>
                                 <ScriptBlock>
-                                    Terminal-Icons\Format-TerminalIcons $_
+                                    Terminal-Icons-Fast\Format-TerminalIcons $_
                                 </ScriptBlock>
                             </ListItem>
                             <ListItem>
@@ -138,7 +138,7 @@ https://github.com/DHowett/DirColors -->
                             <ListItem>
                                 <Label>Target</Label>
                                 <ScriptBlock>
-                                    Terminal-Icons\Format-TerminalIcons $_
+                                    Terminal-Icons-Fast\Format-TerminalIcons $_
                                 </ScriptBlock>
                             </ListItem>
                             <!-- <ListItem>
@@ -151,7 +151,7 @@ https://github.com/DHowett/DirColors -->
                             <ListItem>
                                 <Label>Name</Label>
                                 <ScriptBlock>
-                                    Terminal-Icons\Format-TerminalIcons $_
+                                    Terminal-Icons-Fast\Format-TerminalIcons $_
                                 </ScriptBlock>
                             </ListItem>
                             <ListItem>
@@ -172,7 +172,7 @@ https://github.com/DHowett/DirColors -->
                             <ListItem>
                                 <Label>Target</Label>
                                 <ScriptBlock>
-                                Terminal-Icons\Format-TerminalIcons $_
+                                Terminal-Icons-Fast\Format-TerminalIcons $_
                                 </ScriptBlock>
                             </ListItem>
                         </ListItems>
@@ -194,7 +194,7 @@ https://github.com/DHowett/DirColors -->
                     <WideEntry>
                         <WideItem>
                             <ScriptBlock>
-                                Terminal-Icons\Format-TerminalIcons $_
+                                Terminal-Icons-Fast\Format-TerminalIcons $_
                             </ScriptBlock>
                         </WideItem>
                     </WideEntry>
@@ -204,7 +204,7 @@ https://github.com/DHowett/DirColors -->
                         </EntrySelectedBy>
                         <WideItem>
                             <ScriptBlock>
-                                Terminal-Icons\Format-TerminalIcons $_
+                                Terminal-Icons-Fast\Format-TerminalIcons $_
                             </ScriptBlock>
                         </WideItem>
                     </WideEntry>

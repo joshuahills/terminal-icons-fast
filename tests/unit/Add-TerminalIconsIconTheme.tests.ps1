@@ -1,4 +1,4 @@
-InModuleScope 'Terminal-Icons' {
+InModuleScope 'Terminal-Icons-Fast' {
     Describe 'Add-TerminalIconsIconTheme' {
         Context 'Themes' {
             AfterAll {

@@ -14,9 +14,10 @@ function Get-ThemeStoragePath {
     }
 
     if ($basePath) {
+        # Shared with the original Terminal-Icons module, so existing preferences and themes keep working
         $storagePath = [IO.Path]::Combine($basePath, 'powershell', 'Community', 'Terminal-Icons')
-        if (-not (Test-Path $storagePath)) {
-            New-Item -Path $storagePath -ItemType Directory -Force > $null
+        if (-not [IO.Directory]::Exists($storagePath)) {
+            [IO.Directory]::CreateDirectory($storagePath) > $null
         }
         $storagePath
     }

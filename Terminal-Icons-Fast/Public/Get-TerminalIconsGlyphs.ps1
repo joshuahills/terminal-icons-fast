@@ -1,7 +1,7 @@
 ﻿function Get-TerminalIconsGlyphs {
     <#
     .SYNOPSIS
-        Gets the list of glyphs known to Terminal-Icons.
+        Gets the list of glyphs known to Terminal-Icons-Fast.
     .DESCRIPTION
         Gets a hashtable with the available glyph names and icons. Useful in creating a custom theme.
     .EXAMPLE
@@ -23,5 +23,5 @@
     # This is also helpful for argument completers needing glyphs -
     # ArgumentCompleterAttribute isn't able to access script variables but it
     # CAN call commands.
-    $script:glyphs.GetEnumerator() | Sort-Object Name
+    (. $moduleRoot/Data/glyphs.ps1).GetEnumerator() | Sort-Object Name
 }

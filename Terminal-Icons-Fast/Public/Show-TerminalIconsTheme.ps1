@@ -38,6 +38,7 @@ function Show-TerminalIconsTheme {
         $themeName = $theme.Icon.Name
     } else {
         $themeName = $script:defaultTheme
+        Import-Theme -Type Icon -Name $themeName
     }
 
     $directories = @(

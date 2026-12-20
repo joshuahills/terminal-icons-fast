@@ -19,5 +19,6 @@ function Get-TerminalIconsColorTheme {
     .LINK
         Get-TerminalIconsTheme
     #>
+    Import-Theme -Type Color
     $script:userThemeData.Themes.Color
 }

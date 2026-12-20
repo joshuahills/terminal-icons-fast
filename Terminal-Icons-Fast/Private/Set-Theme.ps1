@@ -12,11 +12,14 @@ function Set-Theme {
         [string]$Type
     )
 
+    Initialize-Preferences
+
     if ([string]::IsNullOrEmpty($Name)) {
         $script:userThemeData."Current$($Type)Theme" = $null
         $script:prefs."Current$($Type)Theme" = ''
         Save-Preferences $script:prefs
     } else {
+        Import-Theme -Type $Type -Name $Name
         if (-not $script:userThemeData.Themes.$Type.ContainsKey($Name)) {
             Write-Error "$Type theme [$Name] not found."
         } else {

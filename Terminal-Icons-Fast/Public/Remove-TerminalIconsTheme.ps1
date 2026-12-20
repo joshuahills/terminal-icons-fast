@@ -55,8 +55,10 @@ function Remove-TerminalIconsTheme {
 
     if ($ColorTheme) {
         if ($currentTheme.Color.Name -ne $ColorTheme) {
+            # Load all themes first, otherwise the removed theme could be loaded again later
+            Import-Theme -Type Color
             $themePath = Join-Path $themeStoragePath "$($ColorTheme)_color.xml"
-            if (-not (Test-Path $themePath)) {
+            if (-not (Test-Path $themePath) -and -not $userThemeData.Themes.Color.ContainsKey($ColorTheme)) {
                 Write-Error "Could not find theme file [$themePath]"
             } else {
                 if ($Force -or $PSCmdlet.ShouldProcess($ColorTheme, 'Remove color theme')) {
@@ -66,7 +68,9 @@ function Remove-TerminalIconsTheme {
                         # We shouldn't be here
                         Write-Error "Color theme [$ColorTheme] is not registered."
                     }
-                    Remove-Item $themePath -Force
+                    if (Test-Path $themePath) {
+                        Remove-Item $themePath -Force
+                    }
                 }
             }
         } else {
@@ -76,8 +80,10 @@ function Remove-TerminalIconsTheme {
 
     if ($IconTheme) {
         if ($currentTheme.Icon.Name -ne $IconTheme) {
+            # Load all themes first, otherwise the removed theme could be loaded again later
+            Import-Theme -Type Icon
             $themePath = Join-Path $themeStoragePath "$($IconTheme)_icon.xml"
-            if (-not (Test-Path $themePath)) {
+            if (-not (Test-Path $themePath) -and -not $userThemeData.Themes.Icon.ContainsKey($IconTheme)) {
                 Write-Error "Could not find theme file [$themePath]"
             } else {
                 if ($Force -or $PSCmdlet.ShouldProcess($ColorTheme, 'Remove icon theme')) {
@@ -87,7 +93,9 @@ function Remove-TerminalIconsTheme {
                         # We shouldn't be here
                         Write-Error "Icon theme [$IconTheme] is not registered."
                     }
-                    Remove-Item $themePath -Force
+                    if (Test-Path $themePath) {
+                        Remove-Item $themePath -Force
+                    }
                 }
             }
         } else {

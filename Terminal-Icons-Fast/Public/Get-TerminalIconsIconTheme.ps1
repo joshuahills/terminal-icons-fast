@@ -19,5 +19,6 @@ function Get-TerminalIconsIconTheme {
     .LINK
         Get-TerminalIconsTheme
     #>
+    Import-Theme -Type Icon
     $script:userThemeData.Themes.Icon
 }

@@ -9,7 +9,7 @@ function Format-TerminalIcons {
     .EXAMPLE
         Get-ChildItem
 
-        List a directory. Terminal-Icons will be invoked automatically for display.
+        List a directory. Terminal-Icons-Fast will be invoked automatically for display.
     .EXAMPLE
         Get-Item ./README.md | Format-TerminalIcons
 

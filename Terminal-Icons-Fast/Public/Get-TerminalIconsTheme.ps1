@@ -22,13 +22,17 @@ function Get-TerminalIconsTheme {
     [CmdletBinding()]
     param()
 
+    Initialize-Preferences
+
     $iconTheme = if ($script:userThemeData.CurrentIconTheme) {
+        Import-Theme -Type Icon -Name $script:userThemeData.CurrentIconTheme
         [pscustomobject]$script:userThemeData.Themes.Icon[$script:userThemeData.CurrentIconTheme]
     } else {
         $null
     }
 
     $colorTheme = if ($script:userThemeData.CurrentColorTheme) {
+        Import-Theme -Type Color -Name $script:userThemeData.CurrentColorTheme
         [pscustomobject]$script:userThemeData.Themes.Color[$script:userThemeData.CurrentColorTheme]
     } else {
         $null

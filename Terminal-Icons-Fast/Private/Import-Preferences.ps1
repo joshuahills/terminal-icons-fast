@@ -4,7 +4,7 @@ function Import-Preferences {
     [cmdletbinding()]
     param(
         [parameter(ValueFromPipeline)]
-        [string]$Path = (Join-Path (Get-ThemeStoragePath) 'prefs.xml'),
+        [string]$Path = ([IO.Path]::Combine((Get-ThemeStoragePath), 'prefs.xml')),
 
         [string]$DefaultThemeName = $script:defaultTheme
     )
@@ -22,6 +22,7 @@ function Import-Preferences {
                 Import-Clixml -Path $Path -ErrorAction Stop
             } catch {
                 Write-Warning "Unable to parse [$Path]. Setting default preferences."
+                Save-Preferences -Preferences $defaultPrefs -Path $Path
                 $defaultPrefs
             }
         } else {

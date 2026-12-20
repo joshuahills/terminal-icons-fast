@@ -2,7 +2,8 @@ properties {
     # Build settings
     $PSBPreference.Build.CompileModule   = $true
     $PSBPreference.Build.CopyDirectories = @('Data')
-    $PSBPreference.Build.CompileHeader   = @'
+    # The license has to be included in every copy of the module
+    $PSBPreference.Build.CompileHeader   = "<#`n$([IO.File]::ReadAllText("$PSScriptRoot/LICENSE").Trim())`n#>`n" + @'
 using namespace System.Management.Automation
 using namespace System.Collections.ObjectModel
 '@
@@ -20,7 +21,7 @@ using namespace System.Collections.ObjectModel
 
 task default -depends Test
 
-task Pester -FromModule PowerShellBuild -Version '0.6.1' -preaction {Remove-Module Terminal-Icons -ErrorAction SilentlyContinue}
+task Pester -FromModule PowerShellBuild -Version '0.6.1' -preaction {Remove-Module Terminal-Icons-Fast -ErrorAction SilentlyContinue}
 
 task UpdateGlyphs {
     Import-Module PowerHtml
@@ -43,7 +44,7 @@ task UpdateGlyphs {
     $sb.AppendLine('}') > $null
 
     $now = [int][double]::Parse((Get-Date -UFormat %s))
-    $fileName = "$PSScriptRoot/Terminal-Icons/Data/glyphs_$now.ps1"
+    $fileName = "$PSScriptRoot/Terminal-Icons-Fast/Data/glyphs_$now.ps1"
     $sb.ToString().Trim() | Out-File $fileName -Encoding utf8
 
 } -description 'Create a list of glyphs, sourced from nerdfonts.com'

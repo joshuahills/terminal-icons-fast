@@ -1,6 +1,6 @@
 ---
-external help file: Terminal-Icons-help.xml
-Module Name: Terminal-Icons
+external help file: Terminal-Icons-Fast-help.xml
+Module Name: Terminal-Icons-Fast
 online version:
 schema: 2.0.0
 ---
@@ -27,7 +27,7 @@ Get-ChildItem
 ```
 
 List a directory.
-Terminal-Icons will be invoked automatically for display.
+Terminal-Icons-Fast will be invoked automatically for display.
 
 ### EXAMPLE 2
 ```

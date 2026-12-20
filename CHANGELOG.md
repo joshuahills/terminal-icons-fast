@@ -5,7 +5,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
-## [0.12.0] Unreleased
+## [1.0.0] 2026-12-20
+
+This is the first release of Terminal-Icons-Fast, a fork of [Terminal-Icons](https://github.com/devblackops/Terminal-Icons).
+Earlier versions below were released as Terminal-Icons.
 
 ### Added
 
@@ -15,6 +18,13 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 - Add icon and color for svelte files (.svelte).
 - Add icon and color for generic database files (.db)
 - Add icon and color for Scala Build Tool files (.sbt)
+- Add `tools/Measure-ModulePerformance.ps1` to benchmark the module and compare it with other versions.
+
+### Changed
+
+- Importing the module is several times faster. Preferences, themes and glyphs are now loaded when first needed.
+- Directory listings are faster, as less work is done for each item.
+- Builtin themes are no longer copied to the theme storage directory on every import.
 
 ## [0.11.0] 2023-07-05
 
